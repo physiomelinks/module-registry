@@ -1,0 +1,13 @@
+{
+  "repositories": [
+    {
+      "id": "physiome-modules",
+      "github": "physiomelinks/physiome-modules",
+      "ref": "main",
+      "manifest": "manifests/phlynx-manifest.json",
+      "maintainer": "FinbarArgus",
+      "description": "Physiome modules: CellML modules for circulation, heart, cells, control and respiration, each version tested and cited.",
+      "licence_note": "Each module version names its own SPDX licence (CC0-1.0 or CC-BY-4.0); the repository's tooling is Apache-2.0."
+    }
+  ]
+}

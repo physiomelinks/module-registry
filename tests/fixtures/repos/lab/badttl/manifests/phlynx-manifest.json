@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "modules": [
+    {"id": "arterial/simple_v01", "category": "vessels/compartments", "module_type": "arterial", "version": "simple_v01",
+     "format": "cellml", "title": "Beta's artery", "description": "", "keywords": [],
+     "licence": "MIT", "required_citations": [], "default_parameterisation": "default",
+     "files": {"config": "c.json", "annotations": "broken.ttl"}}
+  ]
+}

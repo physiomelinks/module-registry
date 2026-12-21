@@ -1,0 +1,11 @@
+[project]
+name = "module-registry"
+version = "0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.18", "rdflib>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not network'"
+markers = ["network: reads GitHub (run with -m network)"]

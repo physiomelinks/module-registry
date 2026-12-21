@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physiomelinks.github.io/module-registry/schemas/catalogue.schema.json",
+  "title": "Module registry: catalogue",
+  "description": "Every module version of every registered repository, at a resolved commit, with each profile's module ids.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "repositories", "modules", "profiles"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "generatedAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "github", "ref", "manifest", "maintainer", "description", "licence_note", "commit", "templates"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "github": {"type": "string"},
+          "ref": {"type": "string"},
+          "manifest": {"type": "string"},
+          "maintainer": {"type": "string"},
+          "description": {"type": "string"},
+          "licence_note": {"type": "string"},
+          "commit": {"$ref": "#/$defs/commit"},
+          "templates": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "modules": {"type": "array", "items": {"$ref": "#/$defs/module"}},
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "modules"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "modules": {"type": "array", "items": {"$ref": "#/$defs/moduleId"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "moduleId": {
+      "description": "<repository>:<module_type>/<version>",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[^/]+/[^/]+$"
+    },
+    "module": {
+      "type": "object",
+      "required": ["id", "repository", "commit", "category", "module_type", "version", "format", "title", "description",
+                   "keywords", "licence", "required_citations", "default_parameterisation", "files", "annotations"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/moduleId"},
+        "repository": {"type": "string"},
+        "commit": {"$ref": "#/$defs/commit"},
+        "category": {"type": "string"},
+        "module_type": {"type": "string"},
+        "version": {"type": "string"},
+        "format": {"enum": ["cellml", "supermodule", "external_api"]},
+        "title": {"type": "string"},
+        "description": {"type": "string"},
+        "keywords": {"type": "array", "items": {"type": "string"}},
+        "licence": {"type": "string"},
+        "required_citations": {"type": "array", "items": {"type": "string"}},
+        "default_parameterisation": {"type": "string"},
+        "files": {
+          "description": "Paths in the repository at the commit.",
+          "type": "object",
+          "required": ["config"],
+          "additionalProperties": false,
+          "properties": {
+            "config": {"type": "string"},
+            "cellml": {"type": "string"},
+            "units": {"type": "string"},
+            "annotations": {"type": "string"}
+          }
+        },
+        "annotations": {
+          "description": "Terms from the version's annotations file (empty without one).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["iri", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "iri": {"type": "string", "minLength": 1},
+              "label": {"description": "From the annotations file; empty when it gives none.", "type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

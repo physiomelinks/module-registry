@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "modules": [
+    {"id": "arterial/simple_v01", "category": "vessels/compartments", "module_type": "arterial", "version": "simple_v01",
+     "format": "cellml", "files": {"config": "modules/vessels/compartments/arterial/versions/simple_v01/config.json"}}
+  ]
+}

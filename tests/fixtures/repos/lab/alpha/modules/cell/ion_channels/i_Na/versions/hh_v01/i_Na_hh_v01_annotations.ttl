@@ -1,0 +1,9 @@
+@prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<#g_Na> a owl:NamedIndividual ;
+    bqbiol:isVersionOf <http://purl.obolibrary.org/obo/GO_0005248> ;
+    bqbiol:isPropertyOf <#channel> .
+<#channel> bqbiol:is <https://identifiers.org/uniprot/P35499> .
+<http://purl.obolibrary.org/obo/GO_0005248> rdfs:label "voltage-gated sodium channel activity" .

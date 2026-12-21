@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physiomelinks.github.io/module-registry/schemas/search-index.schema.json",
+  "title": "Module registry: search index",
+  "description": "Lower-case tokens of each module's id, title, description, keywords, category, citation keys and annotation labels, each with the ids of the modules that contain it.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "tokens"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "generatedAt": {"type": "string"},
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "electrophysiology",
+  "name": "Electrophysiology",
+  "description": "Cell models and ion channels, with the periodic current stimulus that drives them.",
+  "include": [
+    {"category": "cell/**"},
+    {"category": "boundary_conditions", "module_type": "i_stim_*"}
+  ],
+  "exclude": []
+}
