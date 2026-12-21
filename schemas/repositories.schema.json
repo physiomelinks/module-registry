@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physiomelinks.github.io/module-registry/schemas/repositories.schema.json",
+  "title": "Module registry: registered repositories",
+  "type": "object",
+  "required": ["repositories"],
+  "additionalProperties": false,
+  "properties": {
+    "repositories": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/repository"}
+    }
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "required": ["id", "github", "ref", "maintainer", "description", "licence_note"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Short slug, unique in the registry; it prefixes the repository's module ids in the catalogue.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "github": {"description": "owner/repo on GitHub.", "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"},
+        "ref": {"description": "Branch or tag the catalogue follows.", "type": "string", "minLength": 1},
+        "manifest": {
+          "description": "Path of the manifest v2 in the repository.",
+          "type": "string",
+          "default": "manifests/phlynx-manifest.json",
+          "pattern": "^(?!/)(?!.*\\.\\./)[^\\\\]+\\.json$"
+        },
+        "maintainer": {"description": "GitHub login of the person to contact.", "type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+        "description": {"type": "string", "minLength": 1},
+        "licence_note": {"description": "How the repository's modules are licensed.", "type": "string", "minLength": 1}
+      }
+    }
+  }
+}

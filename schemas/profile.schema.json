@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physiomelinks.github.io/module-registry/schemas/profile.schema.json",
+  "title": "Module registry: a profile",
+  "description": "A named set of modules. An entry is in the profile when an include rule matches it and no exclude rule does. A rule matches when every matcher it names matches; a rule with no matchers matches everything.",
+  "type": "object",
+  "required": ["id", "name", "description", "include"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"description": "Same as the file name, without .json.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "include": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/rule"}},
+    "exclude": {"type": "array", "items": {"$ref": "#/$defs/rule"}, "default": []}
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"description": "Glob on the repository id.", "type": "string", "minLength": 1},
+        "category": {"description": "Path glob on the category: * within one level, ** any number of levels (a/** matches a and everything below it).", "type": "string", "minLength": 1},
+        "module_type": {"description": "Glob on the module type.", "type": "string", "minLength": 1},
+        "id": {"description": "Path glob on <module_type>/<version>.", "type": "string", "minLength": 1},
+        "keyword": {"description": "Glob that one of the entry's keywords matches.", "type": "string", "minLength": 1},
+        "annotation": {"description": "Glob that one of the entry's annotation term IRIs matches.", "type": "string", "minLength": 1}
+      }
+    }
+  }
+}

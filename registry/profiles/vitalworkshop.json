@@ -1,0 +1,10 @@
+{
+  "id": "vitalworkshop",
+  "name": "VITAL workshop",
+  "description": "The modules for the VITAL workshop: vessels and the heart (physiome-modules' vitalworkshop.json).",
+  "include": [
+    {"repository": "physiome-modules", "category": "vessels/**"},
+    {"repository": "physiome-modules", "category": "heart"}
+  ],
+  "exclude": []
+}

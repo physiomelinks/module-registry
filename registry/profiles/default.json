@@ -1,0 +1,10 @@
+{
+  "id": "default",
+  "name": "Circulation",
+  "description": "Vessels and the heart: the modules PhLynx loads by default (physiome-modules' index.json).",
+  "include": [
+    {"repository": "physiome-modules", "category": "vessels/**"},
+    {"repository": "physiome-modules", "category": "heart"}
+  ],
+  "exclude": []
+}

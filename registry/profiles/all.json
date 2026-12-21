@@ -1,0 +1,7 @@
+{
+  "id": "all",
+  "name": "All modules",
+  "description": "Every module version of every registered repository.",
+  "include": [{}],
+  "exclude": []
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "templates": ["manifests/template_modules.cellml"],
+  "modules": [
+    {"id": "arterial/simple_v01", "category": "vessels/compartments", "module_type": "arterial", "version": "simple_v01",
+     "format": "cellml", "title": "Simple artery", "description": "A compliant arterial segment.", "keywords": ["artery", "windkessel"],
+     "licence": "CC0-1.0", "required_citations": ["smith2020vessels"], "default_parameterisation": "default",
+     "files": {"config": "modules/vessels/compartments/arterial/versions/simple_v01/arterial_simple_v01_modules_config.json",
+               "cellml": "modules/vessels/compartments/arterial/versions/simple_v01/arterial_simple_v01_modules.cellml"}},
+    {"id": "chamber/elastance_v01", "category": "heart", "module_type": "chamber", "version": "elastance_v01",
+     "format": "supermodule", "title": "", "description": "", "keywords": [],
+     "licence": "CC0-1.0", "required_citations": [], "default_parameterisation": "default",
+     "files": {"config": "modules/heart/chamber/versions/elastance_v01/chamber_elastance_v01_modules_config.json"}},
+    {"id": "i_Na/hh_v01", "category": "cell/ion_channels", "module_type": "i_Na", "version": "hh_v01",
+     "format": "cellml", "title": "Fast sodium current", "description": "", "keywords": ["sodium"],
+     "licence": "CC-BY-4.0", "required_citations": ["hodgkin1952quantitative"], "default_parameterisation": "default",
+     "files": {"config": "modules/cell/ion_channels/i_Na/versions/hh_v01/i_Na_hh_v01_modules_config.json",
+               "annotations": "modules/cell/ion_channels/i_Na/versions/hh_v01/i_Na_hh_v01_annotations.ttl"}},
+    {"id": "i_stim_periodic/v01", "category": "boundary_conditions", "module_type": "i_stim_periodic", "version": "v01",
+     "format": "cellml", "title": "", "description": "", "keywords": [],
+     "licence": "CC0-1.0", "required_citations": [], "default_parameterisation": "default",
+     "files": {"config": "modules/boundary_conditions/i_stim_periodic/versions/v01/i_stim_periodic_v01_modules_config.json"}}
+  ]
+}
